@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+
+class Project2 extends StatelessWidget {
+  const Project2 ({super.key});
+
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Project2',
+
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrangeAccent),
+      ),
+      home: NewHomePage(title: 'Sample Project'),
+    );
+  }
+}
+
+//widget for home page
+class NewHomePage extends StatelessWidget {
+  final String title;
+  NewHomePage ({super.key, required this.title});
+
+  String description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+                       ' Phasellus pharetra posuere urna, ac congue libero consectetur at.'
+                       'Mauris cursus ultricies justo suscipit ullamcorper.';
+
+  Widget build (BuildContext context){
+
+   buildStar(int rating, int numreviews) => Row (
+     mainAxisAlignment: MainAxisAlignment.center,
+     children: [
+       for (int i = 1; i <= rating; i++)
+         const Icon(Icons.star, size: 30, color: Colors.purpleAccent),
+       for (int i = 1; i <= (5-rating); i++)
+         const Icon(Icons.star, size: 30,),
+       const SizedBox(width: 20),
+       Text('$numreviews Reviews', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+       ),
+     ],
+   );
+
+   // buildcontab () => Column(
+   //   mainAxisAlignment: MainAxisAlignment.center,
+   //   children: const[
+   //     Icon(Icons.kitchen, color: Colors.purple),
+   //     SizedBox(height: 10),
+   //     Text('PREP', style: TextStyle(fontWeight: FontWeight.bold)),
+   //       SizedBox(height: 10),
+   //     Text('25 min', style: TextStyle(fontWeight: FontWeight.bold)),
+   //   ],
+   // );
+
+   buildcontab (iconval, title, time) =>
+       Column(
+         mainAxisAlignment: MainAxisAlignment.center,
+         children: [
+           Icon(iconval, color: Colors.purple,),
+           const SizedBox(height: 10),
+           Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+           const SizedBox(height: 10),
+           Text(time, style: const TextStyle(fontWeight: FontWeight.bold)),
+         ],
+       );
+
+   buildRowTabs () => Row(
+     mainAxisAlignment: MainAxisAlignment.center,
+     children: [
+       buildcontab(Icons.kitchen, 'PREP', '25 min'),
+       const SizedBox(width: 80),
+       buildcontab(Icons.timer, 'COOK', '1 hr'),
+       const SizedBox(width: 80),
+       buildcontab(Icons.kitchen, 'FEEDS', '4-6'),
+     ],
+   );
+   
+   buildcolumn () => Column(
+     children: [
+       Image.asset('assets/images/cake.jpg'),
+       const SizedBox(height: 10),
+       const Text ('Dark Chocolate Cake', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),),
+       const SizedBox(height: 10),
+       Container(
+         margin: const EdgeInsets.all(15),
+         child: Text(description, textAlign: TextAlign.justify, style: const TextStyle(fontSize: 19),),
+       )
+     ],
+   );
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        backgroundColor: Colors.purple[200],
+        centerTitle: true,
+      ),
+
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.purple),
+              child: Text('This is a drawer', style: TextStyle(color: Colors.black, fontSize: 28),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.home, color: Colors.purple),
+              title: Text('Home', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              onTap: () {
+                // Navigate to home page
+                Navigator.pop(context); // Close the drawer
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.person, color: Colors.purple),
+              title: Text('Profile', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              onTap: () {
+                // Navigate to home page
+                Navigator.pop(context); // Close the drawer
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.settings, color: Colors.purple),
+              title: Text('Settings', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              onTap: () {
+                // Navigate to home page
+                Navigator.pop(context); // Close the drawer
+              },
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ScaffoldMessenger.of(context,).showSnackBar(const SnackBar(content: Text('FAB Clicked!')));
+        },
+        child: const Icon(Icons.add, color: Colors.purple,), backgroundColor: Colors.lightBlueAccent, // The icon displayed on the button
+      ),
+
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            buildcolumn(),
+            const SizedBox(height: 20),
+            buildStar(3, 100),
+            const SizedBox(height: 20),
+            buildRowTabs(),
+
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: [
+          //     buildcontab(Icons.kitchen, 'PREP', '25 min'),
+          //     const SizedBox(width: 15),
+          //     buildcontab(Icons.timer, 'COOK', '1 hr'),
+          //     const SizedBox(width: 15),
+          //     buildcontab(Icons.kitchen, 'FEEDS', '4-6'),
+          //   ],
+          // ),
+          ],
+        ),
+      ),
+    );
+  }
+}
